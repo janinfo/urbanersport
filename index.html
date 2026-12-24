@@ -74,6 +74,10 @@ body{margin:0;min-height:100%;background:var(--stage);color:var(--text);
 .field input:focus-visible{outline:3px solid var(--green-2);outline-offset:1px;border-color:var(--green-2)}
 .again:disabled{opacity:.4;cursor:not-allowed}
 .again.alt{background:transparent;color:var(--text);border:1.5px solid var(--line)}
+.pic-row{display:flex;align-items:center;gap:14px}
+.pic-thumb{width:56px;height:56px;border-radius:50%;background:#cfd6e0;overflow:hidden;flex:none}
+.pic-thumb img,.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.pic-row .again{padding:10px 16px}
 .name,.row .v{overflow-wrap:anywhere}
 .name{padding:0 20px}
 @media (prefers-reduced-motion:reduce){.toast{transition:none}.ring .dots{animation:none}}
@@ -87,6 +91,13 @@ body{margin:0;min-height:100%;background:var(--stage);color:var(--text);
       <p>Trage Name und Standort ein. Beides erscheint danach auf dem Check-in-Screen.</p>
     </div>
     <form class="setup-body" id="setupForm" autocomplete="off">
+      <div class="field">Profilbild
+        <div class="pic-row">
+          <div class="pic-thumb" id="picThumb"></div>
+          <button type="button" class="again alt" id="pickBtn">Foto auswählen</button>
+          <input type="file" id="inPic" accept="image/*" hidden>
+        </div>
+      </div>
       <label class="field">Name
         <input type="text" id="inName" placeholder="z. B. Max M." maxlength="40">
       </label>
@@ -170,6 +181,21 @@ body{margin:0;min-height:100%;background:var(--stage);color:var(--text);
   var inName=document.getElementById('inName'), inLoc=document.getElementById('inLoc'), inCat=document.getElementById('inCat'), go=document.getElementById('go');
   function check(){go.disabled=!(inName.value.trim()&&inLoc.value.trim()&&inCat.value.trim())}
   inName.addEventListener('input',check); inLoc.addEventListener('input',check); inCat.addEventListener('input',check);
+  var inPic=document.getElementById('inPic'), pickBtn=document.getElementById('pickBtn'), thumb=document.getElementById('picThumb'), photo=document.querySelector('.photo'), picUrl=null;
+  function setImg(box){
+    var old=box.querySelector('img'); if(old) old.remove();
+    var i=new Image(); i.alt='Profilbild'; i.src=picUrl; box.appendChild(i);
+    var s=box.querySelector('svg'); if(s) s.style.display='none';
+  }
+  pickBtn.addEventListener('click',function(){inPic.click()});
+  inPic.addEventListener('change',function(){
+    var f=inPic.files&&inPic.files[0];
+    if(!f||f.type.indexOf('image/')!==0) return;
+    if(picUrl) URL.revokeObjectURL(picUrl);
+    picUrl=URL.createObjectURL(f);
+    setImg(thumb); setImg(photo);
+    pickBtn.textContent='Foto ändern';
+  });
   document.getElementById('setupForm').addEventListener('submit',function(e){
     e.preventDefault(); if(go.disabled) return;
     document.getElementById('name').textContent=inName.value.trim()+' · 16861994';
