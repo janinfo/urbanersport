@@ -93,6 +93,9 @@ body{margin:0;min-height:100%;background:var(--stage);color:var(--text);
       <label class="field">Standort
         <input type="text" id="inLoc" placeholder="z. B. Crunch Fit Dresden" maxlength="60">
       </label>
+      <label class="field">Kategorie
+        <input type="text" id="inCat" value="Fitness" maxlength="40">
+      </label>
       <button class="again" id="go" type="submit" disabled>Check-in anzeigen</button>
     </form>
   </section>
@@ -164,13 +167,14 @@ body{margin:0;min-height:100%;background:var(--stage);color:var(--text);
   updateCheckin(); setInterval(updateCheckin,1000);
   document.getElementById('close').addEventListener('click',function(){phone.classList.add('is-closed')});
   document.getElementById('again').addEventListener('click',function(){phone.classList.remove('is-closed')});
-  var inName=document.getElementById('inName'), inLoc=document.getElementById('inLoc'), go=document.getElementById('go');
-  function check(){go.disabled=!(inName.value.trim()&&inLoc.value.trim())}
-  inName.addEventListener('input',check); inLoc.addEventListener('input',check);
+  var inName=document.getElementById('inName'), inLoc=document.getElementById('inLoc'), inCat=document.getElementById('inCat'), go=document.getElementById('go');
+  function check(){go.disabled=!(inName.value.trim()&&inLoc.value.trim()&&inCat.value.trim())}
+  inName.addEventListener('input',check); inLoc.addEventListener('input',check); inCat.addEventListener('input',check);
   document.getElementById('setupForm').addEventListener('submit',function(e){
     e.preventDefault(); if(go.disabled) return;
     document.getElementById('name').textContent=inName.value.trim()+' · 16861994';
     document.getElementById('loc').textContent=inLoc.value.trim();
+    document.getElementById('cat').textContent=inCat.value.trim();
     start=Date.now(); updateCheckin(); phone.classList.remove('is-setup');
   });
   document.getElementById('edit').addEventListener('click',function(){phone.classList.remove('is-closed'); phone.classList.add('is-setup')});
