@@ -13,17 +13,7 @@
   --green:#1b7f62; --green-2:#23916f; --green-dark:#14664f;
   --sheet:#fdfdfd; --text:#15171a; --muted:#7d8497; --line:#e8eaee; --icon:#8a94ab; --stage:#e9ecef;
 }
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --green:#14664f; --green-2:#1a7a5f; --green-dark:#0f4f3d;
-    --sheet:#16181c; --text:#f1f2f4; --muted:#9aa1b3; --line:#272a31; --icon:#7e88a0; --stage:#0c0d0f;
-  }
-}
-:root[data-theme="dark"]{
-  --green:#14664f; --green-2:#1a7a5f; --green-dark:#0f4f3d;
-  --sheet:#16181c; --text:#f1f2f4; --muted:#9aa1b3; --line:#272a31; --icon:#7e88a0; --stage:#0c0d0f;
-}
-html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+html{color-scheme:light;scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
 *{box-sizing:border-box}
 body{margin:0;min-height:100%;background:var(--stage);color:var(--text);
   font-family:"Nunito Sans","Avenir Next",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -45,7 +35,7 @@ body{margin:0;min-height:100%;background:var(--stage);color:var(--text);
 .ring{position:absolute;inset:0}
 .ring circle{fill:none;stroke:#fff;stroke-linecap:round}
 .ring .dashes{stroke-width:5.5;stroke-dasharray:8 4.5}
-.ring .dots{stroke-width:5.5;stroke-dasharray:.01 2.49;transform-box:fill-box;transform-origin:center;animation:spin 40s linear infinite}
+.ring .dots{stroke-width:5.5;stroke-dasharray:.01 2.49;transform-box:fill-box;transform-origin:center;animation:spin 32s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .avatar{position:absolute;inset:14px;border-radius:50%;background:var(--green-dark);padding:10px}
 .avatar .photo{width:100%;height:100%;border-radius:50%;overflow:hidden;
@@ -55,8 +45,6 @@ body{margin:0;min-height:100%;background:var(--stage);color:var(--text);
 .who{padding-top:131px;text-align:center}
 .name{font-size:22px;font-weight:800;margin:0;letter-spacing:-.01em}
 .checkin{margin:6px 0 0;color:var(--green);font-weight:800;font-size:16px}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .checkin{color:#4fc79f}}
-:root[data-theme="dark"] .checkin{color:#4fc79f}
 
 .rows{margin-top:56px;border-top:1px solid var(--line)}
 .row{display:flex;align-items:center;gap:16px;padding:26px 24px;border-bottom:1px solid var(--line);font-size:17px}
